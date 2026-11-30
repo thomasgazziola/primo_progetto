@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}
+    Giornalisti
+{% endblock title %}
+{% block content %}
+<h4>Giornalista: {{ giornalista.nome }} {{ giornalista.cognome }}</h4>
+<h4>Articoli del giornalista:</h4>
+    {% for articolo in articoli %}
+        <p><strong>Titolo: </strong>
+            <a href="{% url 'news:articolo_detail' articolo.id %}">{{ articolo.titolo }}</a>
+        </p>
+        <hr>
+    {% endfor %}
+{% endblock content %}
