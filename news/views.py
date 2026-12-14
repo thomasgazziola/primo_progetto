@@ -41,3 +41,12 @@ def lista_articoli (request, pk=None):
         }
     return render(request, "news/lista_articoli.html", context)
 
+def index_news(request):
+    return render (request, "news/index_news.html")
+
+def query(request):
+    articoli = Articolo.objects.all()
+    context = {
+        "articoli": articoli
+    }
+    return render(request, "news/query.html", context)
